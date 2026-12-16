@@ -1,0 +1,317 @@
+/* fashion-hero.css */
+.fh-hero-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  background-color: #0b0b0b;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  /* Accommodate negative margins from global layout if needed */
+}
+
+.fh-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.fh-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  opacity: 0;
+  transform: scale(1.05);
+  animation: fh-image-reveal 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes fh-image-reveal {
+  to {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+}
+
+.fh-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(11, 11, 11, 0.85) 0%,
+    rgba(11, 11, 11, 0.5) 45%,
+    rgba(11, 11, 11, 0.1) 100%
+  );
+  z-index: 1;
+}
+
+/* Mouse reactive overlay */
+.fh-interactive-light {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle 600px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.08), transparent 80%);
+  transition: opacity 0.4s ease;
+  opacity: 0;
+}
+
+.fh-hero-container:hover .fh-interactive-light {
+  opacity: 1;
+}
+
+.fh-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 5%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 80px;
+}
+
+.fh-text-content {
+  max-width: 580px;
+}
+
+.fh-brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fh-fade-up 0.8s ease forwards 0.2s;
+}
+
+.fh-brand::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.fh-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  color: rgba(255, 255, 255, 0.9);
+  animation: fh-fade-up 0.8s ease forwards 0.3s;
+}
+
+.fh-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1.1;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fh-fade-up 0.8s ease forwards 0.4s;
+}
+
+.fh-description {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 3rem;
+  font-weight: 300;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fh-fade-up 0.8s ease forwards 0.5s;
+}
+
+.fh-ctas {
+  display: flex;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fh-fade-up 0.8s ease forwards 0.6s;
+  flex-wrap: wrap;
+}
+
+.fh-btn {
+  padding: 1.1rem 2.2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border: none;
+}
+
+.fh-btn-primary {
+  background-color: #fff;
+  color: #000;
+}
+
+.fh-btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  background-color: #f7f7f7;
+}
+
+.fh-btn-secondary {
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.fh-btn-secondary:hover {
+  border-color: #fff;
+  transform: translateY(-4px);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Floating Card */
+.fh-floating-card {
+  width: 280px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  padding: 1rem;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fh-fade-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.8s;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s ease, background 0.4s ease;
+  cursor: pointer;
+}
+
+.fh-floating-card:hover {
+  transform: translateY(-8px) !important;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.fh-card-image-wrapper {
+  width: 100%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.fh-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fh-floating-card:hover .fh-card-image {
+  transform: scale(1.08);
+}
+
+.fh-card-subtitle {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.4rem;
+}
+
+.fh-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fh-card-arrow {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fh-floating-card:hover .fh-card-arrow {
+  transform: translateX(6px);
+}
+
+@keyframes fh-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .fh-bg-image {
+    animation: none;
+    opacity: 0.75;
+    transform: none;
+  }
+  .fh-brand, .fh-eyebrow, .fh-heading, .fh-description, .fh-ctas, .fh-floating-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .fh-btn-primary:hover, .fh-btn-secondary:hover, .fh-floating-card:hover {
+    transform: none !important;
+  }
+  .fh-floating-card:hover .fh-card-image {
+    transform: none;
+  }
+  .fh-interactive-light {
+    display: none;
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 992px) {
+  .fh-gradient-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 11, 11, 0.4) 0%,
+      rgba(11, 11, 11, 0.8) 40%,
+      rgba(11, 11, 11, 0.95) 100%
+    );
+  }
+
+  .fh-content {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding-top: 120px;
+    padding-bottom: 40px;
+  }
+
+  .fh-floating-card {
+    margin-top: 3rem;
+    width: 100%;
+    max-width: 320px;
+    align-self: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .fh-ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+  .fh-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
